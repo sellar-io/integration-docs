@@ -932,6 +932,8 @@ components:
                           type: string
                         country:
                           type: string
+            OrderCardPaymentFee:
+              $ref: "#/components/schemas/OrderCardPaymentFee"
 
     OrderListType:
       required:
@@ -1310,6 +1312,8 @@ components:
                             type: string
                           country:
                             type: string
+              OrderCardPaymentFee:
+                $ref: "#/components/schemas/OrderCardPaymentFee"
 
     ProductUpdateRequestBody:
       required:
@@ -1908,6 +1912,18 @@ components:
               deletedAt:
                 type: string
                 format: nullable
+
+    OrderCardPaymentFee:
+      type: object
+      nullable: true
+      required:
+        - amount
+      properties:
+        amount:
+          type: integer
+          minimum: 0
+          description: The total card payment fee including applicable VAT, in the order currency's minor units.
+          example: 360
 
   securitySchemes:
     bearer:
